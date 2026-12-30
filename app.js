@@ -55,7 +55,8 @@ trust(m){m.innerHTML=`<div class="lead"><h1>המפה מראה מי פנה, <mark
 const rerun=()=>dispatchEvent(new HashChangeEvent('hashchange')),keep=()=>{const y=scrollY;rerun();scrollTo(0,y)};
 const cell=s=>{s=String(s??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'};
 const A={hot(d){pick=pick===+d.i?-1:+d.i;keep()},dep(d){off.has(d.d)?off.delete(d.d):off.add(d.d);pick=-1;keep()},rad(d){R0=+d.r;pick=-1;saveS();keep()},dd(d){D0=+d.r;pick=-1;saveS();keep()},
-wfmt(d){wFmt=d.f;store.set('moked-al-fmt',wFmt);keep()},wout(d){wOut(d.s)},
+wfmt(d){wFmt=d.f;store.set('moked-al-fmt',wFmt);keep()},wout(d){wOut(d.s)},wmake(d){forge(d.k);location.hash==='#/works/new'?keep():location.hash='#/works/new'},
+wkeep(){if(!wDraft)return;const w={...wDraft,id:'my-'+Date.now()};wLib.unshift(w);if(!libSave()){wLib.shift();return toast('אין מקום לשמור בדפדפן.')}wDraft=null;location.hash='#/works/'+w.id;toast('נשמר בספרייה.')},wdel(d){wLib=wLib.filter(x=>x.id!==d.id);libSave();location.hash='#/works';toast('נמחק מהספרייה.')},
 paste(){take($('#tx').value,'הדבקה')},file(){$('#fl').click()},use,reset(){tbl=null;msg='';rerun()},demo(){raw=null;tbl=null;off=new Set();pick=-1;rerun()},
 tpl(){download('pniyot-dugma.csv','\uFEFF'+[['קו רוחב','קו אורך','אגף','תיאור'],['0.0101','0.0101','כבישים','מרצפת רופפת'],['0.0102','0.0102','ניקיון','פח מלא'],['0.0103','0.0101','תאורה','פנס כבוי'],['0.0180','0.0150','ניקיון','גזם'],['0.0050','0.0190','תאורה','פנס מהבהב']].map(r=>r.map(cell).join(',')).join('\r\n'),'text/csv;charset=utf-8')},
 csv(){const c=calc();download('siyur.csv','\uFEFF'+[['עצירה','אגף','תיאור'],...c.hot.flatMap((h,i)=>h.rows.map(r=>[i+1,r.d,r.t]))].map(r=>r.map(cell).join(',')).join('\r\n'),'text/csv;charset=utf-8')}};
